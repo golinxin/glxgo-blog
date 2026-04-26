@@ -1,0 +1,80 @@
+---
+interface Props {
+  logo?: string;
+  items?: { label: string; href: string }[];
+}
+
+const {
+  logo = '凌星',
+  items = [],
+} = Astro.props;
+---
+
+<nav class="landing-nav" id="landing-nav">
+  <a href="/" class="landing-nav-logo">{logo}</a>
+
+  <ul class="landing-nav-links" id="nav-links">
+    {items.map((item) => (
+      <li>
+        <a href={item.href} data-nav-link>
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <button class="landing-nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<script>
+  const toggle = document.getElementById('nav-toggle') as HTMLButtonElement;
+  const links = document.getElementById('nav-links') as HTMLUListElement;
+  const nav = document.getElementById('landing-nav') as HTMLElement;
+
+  // Toggle mobile menu
+  toggle?.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.classList.toggle('open', open);
+  });
+
+  // Close menu on link click
+  links?.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle?.classList.remove('open');
+    });
+  });
+
+  // Scroll background effect
+  window.addEventListener('scroll', () => {
+    nav?.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Active section highlight
+  const navLinks = document.querySelectorAll('[data-nav-link]') as NodeListOf<HTMLAnchorElement>;
+  const sections = [...navLinks]
+    .map((a) => a.getAttribute('href')?.replace('#', ''))
+    .filter((id): id is string => !!id && id !== '/blog')
+    .map((id) => document.getElementById(id))
+    .filter(Boolean) as HTMLElement[];
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach((a) => {
+            a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
+          });
+        }
+      }
+    },
+    { threshold: 0.3 }
+  );
+
+  sections.forEach((s) => observer.observe(s));
+</script>

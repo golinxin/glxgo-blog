@@ -1,0 +1,61 @@
+---
+interface TimelineEvent {
+  date: string;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  tag?: string;
+  title?: string;
+  subtitle?: string;
+  events?: TimelineEvent[];
+}
+
+const {
+  tag = 'TIMELINE',
+  title = '时间线',
+  subtitle = '一路走来的足迹',
+  events = [],
+} = Astro.props;
+---
+
+<section class="section" id="timeline">
+  <div class="section-inner">
+    <span class="section-tag reveal fade-in">{tag}</span>
+    <h2 class="section-title reveal slide-up">{title}</h2>
+    <p class="section-subtitle reveal slide-up reveal-d1">{subtitle}</p>
+
+    <div class="timeline">
+      {events.map((event, i) => (
+        <div class={`timeline-row reveal ${i % 2 === 0 ? 'slide-left' : 'slide-right'} reveal-d${Math.min(i, 4)}`}>
+          <div class={`timeline-col ${i % 2 === 0 ? 'timeline-col-card' : 'timeline-col-empty'}`}>
+            {i % 2 === 0 && (
+              <div class="timeline-card glass-card">
+                <time class="timeline-date" datetime={event.date}>{event.date}</time>
+                <h3 class="timeline-title">{event.title}</h3>
+                <p class="timeline-desc">{event.description}</p>
+              </div>
+            )}
+          </div>
+          <div class="timeline-col timeline-col-line">
+            <div class="timeline-line-dot"></div>
+          </div>
+          <div class={`timeline-col ${i % 2 !== 0 ? 'timeline-col-card' : 'timeline-col-empty'}`}>
+            {i % 2 !== 0 && (
+              <div class="timeline-card glass-card">
+                <time class="timeline-date" datetime={event.date}>{event.date}</time>
+                <h3 class="timeline-title">{event.title}</h3>
+                <p class="timeline-desc">{event.description}</p>
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
+      <div class="timeline-end reveal fade-in">
+        <div class="timeline-dot-end">✦</div>
+        <span>To be continued...</span>
+      </div>
+    </div>
+  </div>
+</section>

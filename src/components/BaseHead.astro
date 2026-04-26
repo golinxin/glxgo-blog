@@ -1,6 +1,4 @@
 ---
-// Import the global.css file here so that it is included on
-// all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
 import FallbackImage from '../assets/blog-placeholder-1.jpg';
@@ -17,6 +15,38 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const { title, description, image = FallbackImage } = Astro.props;
 ---
+
+<style is:global>
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition {
+    background: #0d3538;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    background: #0d3538;
+  }
+
+  ::view-transition-old(root) {
+    animation: vt-fade-out 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: vt-fade-in 0.35s 0.05s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  @keyframes vt-fade-out {
+    to { opacity: 0; transform: scale(0.99); }
+  }
+
+  @keyframes vt-fade-in {
+    from { opacity: 0; transform: scale(1.01); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
 
 <!-- Global Metadata -->
 <meta charset="utf-8" />

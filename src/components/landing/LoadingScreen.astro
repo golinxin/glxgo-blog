@@ -1,0 +1,47 @@
+---
+// Full-page loading overlay with liquid glass card
+---
+
+<div id="loading-overlay" class="loading-overlay">
+  <div class="loading-glass-card">
+    <div class="loading-avatar-wrap">
+      <img
+        src="/images/avatar.png"
+        alt="avatar"
+        class="loading-avatar"
+        onerror="this.style.display='none'"
+      />
+    </div>
+    <div class="loading-name">go凌星</div>
+    <div class="loading-motto">不成大业，永不停息。</div>
+    <div class="loading-bar-track">
+      <div class="loading-bar-fill"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: var(--bg-deep, #080c24);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+    opacity: 1;
+    visibility: visible;
+  }
+  .loading-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  import { initLoading } from '../../scripts/loading';
+  initLoading();
+</script>

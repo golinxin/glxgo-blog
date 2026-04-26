@@ -1,0 +1,62 @@
+---
+interface Props {
+  tag?: string;
+  title?: string;
+  launchDate?: string;
+}
+
+const {
+  tag = 'UPTIME',
+  title = '本站已运行多久',
+  launchDate = '2025-01-01',
+} = Astro.props;
+
+// Server-side initial calculation
+const launch = new Date(launchDate);
+const diff = Date.now() - launch.getTime();
+const totalSec = Math.floor(diff / 1000);
+const years = Math.floor(totalSec / (365.25 * 24 * 3600));
+const days = Math.floor((totalSec % (365.25 * 24 * 3600)) / (24 * 3600));
+const hours = Math.floor((totalSec % (24 * 3600)) / 3600);
+const mins = Math.floor((totalSec % 3600) / 60);
+const secs = totalSec % 60;
+---
+
+<section class="section counter-section" id="counter">
+  <div class="section-inner">
+    <span class="section-tag reveal fade-in">{tag}</span>
+    <h2 class="section-title reveal slide-up">{title}</h2>
+
+    <div
+      id="counter-display"
+      class="counter-display reveal slide-up reveal-d1"
+      data-launch={launchDate}
+    >
+      <div class="counter-unit">
+        <span class="counter-number" id="counter-years">{years}</span>
+        <span class="counter-label">年</span>
+      </div>
+      <div class="counter-unit">
+        <span class="counter-number" id="counter-days">{days}</span>
+        <span class="counter-label">天</span>
+      </div>
+      <div class="counter-unit">
+        <span class="counter-number" id="counter-hours">{hours}</span>
+        <span class="counter-label">时</span>
+      </div>
+      <div class="counter-unit">
+        <span class="counter-number" id="counter-minutes">{mins}</span>
+        <span class="counter-label">分</span>
+      </div>
+      <div class="counter-unit">
+        <span class="counter-number" id="counter-seconds">{secs}</span>
+        <span class="counter-label">秒</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initLiveCounter } from '../../scripts/live-counter';
+  initLiveCounter();
+</script>

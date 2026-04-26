@@ -1,0 +1,67 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import NavBar from '../components/landing/NavBar.astro';
+import { NAV_ITEMS, PHOTOGRAPHY_IMAGES } from '../data/landing';
+import '../styles/landing.css';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <BaseHead title="摄影作品 - 凌星的博客" description="凌星的摄影作品集" />
+  </head>
+  <body class="landing-page sub-page">
+    <canvas class="sub-particle-canvas" id="sub-canvas"></canvas>
+    <NavBar items={NAV_ITEMS} />
+
+    <section class="section" style="padding-top: 120px;">
+      <div class="section-inner">
+        <span class="section-tag">PHOTOGRAPHY</span>
+        <h1 class="section-title">摄影作品</h1>
+        <p class="section-subtitle">用镜头记录生活中的每一个精彩瞬间</p>
+
+        <div class="gallery-masonry">
+          {PHOTOGRAPHY_IMAGES.map((img, i) => (
+            <div class={`gallery-item reveal fade-in reveal-d${Math.min(i, 5)}`}>
+              <div class="gallery-img-wrap">
+                {img.src && (
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    class="gallery-img"
+                    loading="lazy"
+                    onerror={`this.style.display='none';this.nextElementSibling.style.display='flex';`}
+                  />
+                )}
+                <div class="gallery-img-fallback" style={img.src ? 'display:none' : 'display:flex'}>
+                  <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                    <circle cx="12" cy="13" r="4"/>
+                  </svg>
+                  <span class="gallery-img-label">{img.alt}</span>
+                </div>
+              </div>
+              <div class="gallery-caption">
+                <span class="gallery-caption-text">{img.caption}</span>
+                <span class="gallery-img-path">{img.src}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <a href="/" class="hero-cta reveal fade-in" style="margin-top: 32px;">← 返回首页</a>
+      </div>
+    </section>
+
+    <Footer variant="landing" />
+  </body>
+</html>
+
+<script>
+  import { initScrollReveal } from '../scripts/scroll-reveal';
+  import { initParticles } from '../scripts/particles';
+  initScrollReveal();
+  const cvs = document.getElementById('sub-canvas') as HTMLCanvasElement;
+  if (cvs) initParticles(cvs, { count: 60, maxDist: 100, baseSpeed: 0.3, hueRange: [166, 192] });
+</script>

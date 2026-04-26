@@ -1,0 +1,85 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import NavBar from '../components/landing/NavBar.astro';
+import { NAV_ITEMS } from '../data/landing';
+import '../styles/landing.css';
+
+const projects = [
+  {
+    title: 'GLX Blog',
+    description: '基于 Astro 构建的个人博客，炫酷粒子背景 + 流畅动画，记录学习与生活的数字小窝。从零开始搭建，持续迭代优化中。',
+    tags: ['Astro', 'TypeScript', 'CSS'],
+    link: 'https://glxgo.xin',
+    icon: 'code',
+  },
+  {
+    title: '更多项目开发中',
+    description: '正在学习与积累，更多有趣的项目即将到来，敬请期待～',
+    tags: ['Coming Soon'],
+    link: '#',
+    icon: 'default',
+  },
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <BaseHead title="项目集 - 凌星的博客" description="凌星的项目作品集" />
+  </head>
+  <body class="landing-page sub-page">
+    <canvas class="sub-particle-canvas" id="sub-canvas"></canvas>
+    <NavBar items={NAV_ITEMS} />
+
+    <section class="section" style="padding-top: 120px;">
+      <div class="section-inner">
+        <span class="section-tag">PROJECTS</span>
+        <h1 class="section-title">项目集</h1>
+        <p class="section-subtitle">用代码把想法变成现实</p>
+
+        <div class="projects-grid">
+          {projects.map((p, i) => (
+            <div class={`glass-card project-card reveal fade-in reveal-d${Math.min(i, 5)}`}>
+              <div class="project-icon">
+                {p.icon === 'code' ? (
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                  </svg>
+                ) : (
+                  '💡'
+                )}
+              </div>
+              <h3 class="project-title">{p.title}</h3>
+              <p class="project-desc">{p.description}</p>
+              <div class="project-tags">
+                {p.tags.map((t) => <span class="project-tag">{t}</span>)}
+              </div>
+              {p.link !== '#' && (
+                <a href={p.link} class="project-link" target="_blank" rel="noopener">
+                  查看项目
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7M7 7h10v10"/>
+                  </svg>
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <a href="/" class="hero-cta reveal fade-in" style="margin-top: 32px;">← 返回首页</a>
+      </div>
+    </section>
+
+    <Footer variant="landing" />
+  </body>
+</html>
+
+<script>
+  import { initScrollReveal } from '../scripts/scroll-reveal';
+  import { initParticles } from '../scripts/particles';
+  initScrollReveal();
+  const cvs = document.getElementById('sub-canvas') as HTMLCanvasElement;
+  if (cvs) initParticles(cvs, { count: 60, maxDist: 100, baseSpeed: 0.3, hueRange: [166, 192] });
+</script>

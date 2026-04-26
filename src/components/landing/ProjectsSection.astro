@@ -1,0 +1,118 @@
+---
+interface GalleryImage {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+interface Project {
+  title: string;
+  description: string;
+  tags: string[];
+  link: string;
+  icon?: string;
+}
+
+interface Props {
+  tag?: string;
+  title?: string;
+  subtitle?: string;
+  projects?: Project[];
+  photographyImages?: GalleryImage[];
+}
+
+const {
+  tag = 'PROJECTS',
+  title = '我做过的事情',
+  subtitle = '这里是一些我折腾过的项目和作品',
+  projects = [],
+  photographyImages = [],
+} = Astro.props;
+
+const hasPhotography = photographyImages.length > 0;
+---
+
+<section class="section" id="projects">
+  <div class="section-inner">
+    <span class="section-tag reveal fade-in">{tag}</span>
+    <h2 class="section-title reveal slide-up">{title}</h2>
+    <p class="section-subtitle reveal slide-up reveal-d1">{subtitle}</p>
+
+    <div class="projects-grid">
+      {projects.map((p, i) => (
+        <div class={`glass-card project-card reveal slide-up reveal-d${Math.min(i + 2, 5)}`}>
+          {p.icon === 'camera' && hasPhotography ? (
+            <a href={p.link} class="project-carousel-wrap" id="photography-carousel" data-images={JSON.stringify(photographyImages.map((img) => img.src))}>
+              {photographyImages.map((img, j) => (
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  class="project-carousel-img"
+                  style={`position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:${j === 0 ? '1' : '0'};transition:opacity 0.8s ease;`}
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                />
+              ))}
+              <div class="project-carousel-overlay">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+              </div>
+            </a>
+          ) : (
+            <div class="project-icon">
+              {p.icon === 'media' ? (
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="23 7 16 12 23 17 23 7"/>
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                </svg>
+              ) : p.icon === 'code' ? (
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"/>
+                  <polyline points="8 6 2 12 8 18"/>
+                </svg>
+              ) : (
+                '🚀'
+              )}
+            </div>
+          )}
+          <h3 class="project-title">{p.title}</h3>
+          <p class="project-desc">{p.description}</p>
+          <div class="project-tags">
+            {p.tags.map((t) => <span class="project-tag">{t}</span>)}
+          </div>
+          {p.link !== '#' && p.link.startsWith('http') && (
+            <a href={p.link} class="project-link" target="_blank" rel="noopener">
+              查看项目
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17L17 7M7 7h10v10"/>
+              </svg>
+            </a>
+          )}
+          {p.link !== '#' && !p.link.startsWith('http') && (
+            <a href={p.link} class="project-link">
+              查看详情
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+{hasPhotography && (
+  <script>
+    import { initImageCarousel } from '../../scripts/image-carousel';
+    const pcContainer = document.getElementById('photography-carousel');
+    if (pcContainer) {
+      const pcSrcs = JSON.parse(pcContainer.dataset.images || '[]');
+      initImageCarousel(pcContainer, pcSrcs, 2800);
+    }
+  </script>
+)}

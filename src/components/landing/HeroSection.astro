@@ -1,0 +1,47 @@
+---
+interface Props {
+  greeting?: string;
+  title?: string;
+  subtitle?: string;
+  ctaText?: string;
+  ctaHref?: string;
+}
+
+const {
+  greeting = 'WELCOME TO',
+  title = '凌星的博客',
+  subtitle = '记录学习与生活，分享有趣的事',
+  ctaText = '了解更多',
+  ctaHref = '#about',
+} = Astro.props;
+---
+
+<section class="hero-section" id="hero">
+  <canvas class="hero-canvas" id="hero-canvas"></canvas>
+
+  <div class="hero-content">
+    <div class="hero-greeting reveal fade-in">{greeting}</div>
+    <h1 class="hero-title reveal slide-up">欢迎来到<br>go凌星的博客</h1>
+    <p class="hero-subtitle reveal slide-up reveal-d1">{subtitle}</p>
+    <a href={ctaHref} class="hero-cta reveal slide-up reveal-d2">
+      {ctaText}
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="hero-scroll reveal fade-in reveal-d4">
+    <div class="hero-scroll-mouse"></div>
+    <span>向下滑动</span>
+  </div>
+</section>
+
+<script>
+  import { initParticles } from '../../scripts/particles';
+
+  const canvas = document.getElementById('hero-canvas') as HTMLCanvasElement;
+  if (canvas) {
+    initParticles(canvas);
+  }
+</script>
