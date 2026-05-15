@@ -97,6 +97,14 @@ export const SKILLS = [
   },
 ];
 
+// Giscus 留言板配置 — 去 https://giscus.app 填入 golinxin/glxgo-blog 获取真实 ID
+export const GISCUS_CONFIG = {
+  repo: 'golinxin/glxgo-blog',
+  repoId: 'R_kgDOSNWMgg',
+  category: 'General',
+  categoryId: 'DIC_kwDOSNWMgs4C7wgE',
+};
+
 export const CONTACT = {
   title: '欢迎联系我',
   subtitle: '有想法或建议？欢迎随时找我聊天',

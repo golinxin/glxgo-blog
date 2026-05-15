@@ -1,0 +1,54 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import NavBar from '../components/landing/NavBar.astro';
+import { NAV_ITEMS } from '../data/landing';
+import '../styles/landing.css';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <BaseHead title="留言板 - 这里是凌星" description="留言板 — 想说啥说啥" />
+    <link rel="stylesheet" href="/artalk-assets/Artalk.css">
+  </head>
+  <body class="landing-page sub-page">
+    <canvas class="sub-particle-canvas" id="sub-canvas"></canvas>
+    <NavBar items={NAV_ITEMS} />
+
+    <section class="section" style="padding-top: 120px;">
+      <div class="section-inner">
+        <span class="section-tag">GUESTBOOK</span>
+        <h1 class="section-title">留言板</h1>
+        <p class="section-subtitle">想说什么就在这里留言吧～</p>
+
+        <div class="guestbook-card glass-card">
+          <div id="artalk-page" class="artalk-wrapper"></div>
+        </div>
+
+        <a href="/" class="hero-cta reveal fade-in" style="margin-top: 32px;">← 返回首页</a>
+      </div>
+    </section>
+
+    <Footer variant="landing" />
+  </body>
+</html>
+
+<script>
+  import { initScrollReveal } from '../scripts/scroll-reveal';
+  import { initParticles } from '../scripts/particles';
+
+  initScrollReveal();
+  const cvs = document.getElementById('sub-canvas') as HTMLCanvasElement;
+  if (cvs) initParticles(cvs, { count: 60, maxDist: 100, baseSpeed: 0.3, hueRange: [166, 192] });
+</script>
+
+<script is:inline src="/artalk-assets/Artalk.js"></script>
+<script is:inline>
+  new Artalk({
+    el: '#artalk-page',
+    server: '/artalk',
+    site: '这里是凌星',
+    darkMode: true,
+  });
+</script>

@@ -1,0 +1,35 @@
+---
+// Guestbook section for homepage — uses Artalk self-hosted comment system
+---
+
+<section class="section" id="guestbook">
+  <div class="section-inner">
+    <span class="section-tag reveal fade-in">GUESTBOOK</span>
+    <h2 class="section-title reveal slide-up">留言板</h2>
+    <p class="section-subtitle reveal slide-up reveal-d1">
+      想说什么就在这里留言吧～
+    </p>
+
+    <div class="guestbook-card glass-card reveal slide-up reveal-d2">
+      <div id="artalk-home" class="artalk-wrapper"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Load Artalk CSS (component is in body, so load CSS dynamically)
+  const artalkCss = document.createElement('link');
+  artalkCss.rel = 'stylesheet';
+  artalkCss.href = '/artalk-assets/Artalk.css';
+  document.head.appendChild(artalkCss);
+</script>
+
+<script is:inline src="/artalk-assets/Artalk.js"></script>
+<script is:inline>
+  new Artalk({
+    el: '#artalk-home',
+    server: '/artalk',
+    site: '这里是凌星',
+    darkMode: true,
+  });
+</script>

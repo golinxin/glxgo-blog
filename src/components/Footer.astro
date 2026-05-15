@@ -10,6 +10,9 @@ const { variant = 'default' } = Astro.props;
 { variant === 'landing' ? (
   <footer class="landing-footer">
     &copy; {today.getFullYear()} 凌星. All rights reserved.
+    <div class="icp-info">
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">赣ICP备2026009414号-1</a>
+    </div>
     <div class="social-links">
       <a href="https://github.com/golinxin" target="_blank">
         <span class="sr-only">GitHub</span>
@@ -25,6 +28,9 @@ const { variant = 'default' } = Astro.props;
 ) : (
   <footer>
     &copy; {today.getFullYear()} 凌星. All rights reserved.
+    <div class="icp-info">
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">赣ICP备2026009414号-1</a>
+    </div>
     <div class="social-links">
       <a href="https://github.com/golinxin" target="_blank">
         <span class="sr-only">GitHub</span>
@@ -45,11 +51,22 @@ const { variant = 'default' } = Astro.props;
     color: rgb(var(--gray));
     text-align: center;
   }
+  .icp-info {
+    margin-top: 0.5em;
+    font-size: 0.85em;
+  }
+  .icp-info a {
+    text-decoration: none;
+    color: rgb(var(--gray));
+  }
+  .icp-info a:hover {
+    color: rgb(var(--gray-dark));
+  }
   .social-links {
     display: flex;
     justify-content: center;
     gap: 1em;
-    margin-top: 1em;
+    margin-top: 0.5em;
   }
   .social-links a {
     text-decoration: none;

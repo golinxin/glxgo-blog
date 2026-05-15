@@ -1279,6 +1279,24 @@
   color: var(--accent-cyan);
 }
 
+/* Visit counter */
+.counter-visits {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.visit-unit {
+  animation: counterPulse 3s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+.visit-unit:nth-child(2) {
+  animation-delay: 1.8s;
+}
+
 @media (max-width: 560px) {
   .counter-display {
     gap: 10px;
@@ -1294,6 +1312,18 @@
 
 /* ========== View Transitions ========== */
 /* (global view-transition styles are in BaseHead.astro) */
+
+/* ========== Guestbook Section ========== */
+
+.guestbook-card {
+  padding: 24px;
+  min-height: 400px;
+}
+
+.artalk-wrapper {
+  width: 100%;
+  min-height: 350px;
+}
 
 /* ========== Contact Section ========== */
 

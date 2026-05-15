@@ -53,8 +53,21 @@ const secs = totalSec % 60;
         <span class="counter-label">秒</span>
       </div>
     </div>
+
+    <div class="counter-visits reveal slide-up reveal-d2">
+      <div class="counter-unit visit-unit">
+        <span class="counter-number" id="busuanzi_value_site_pv">-</span>
+        <span class="counter-label">访问量</span>
+      </div>
+      <div class="counter-unit visit-unit">
+        <span class="counter-number" id="busuanzi_value_site_uv">-</span>
+        <span class="counter-label">访客数</span>
+      </div>
+    </div>
   </div>
 </section>
+
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
 <script>
   import { initLiveCounter } from '../../scripts/live-counter';
